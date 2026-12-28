@@ -1,0 +1,530 @@
+{
+ "term": {
+  "first": "2026-09-08",
+  "last": "2026-12-09",
+  "off": {
+   "2026-10-12": "Holiday",
+   "2026-11-09": "Reading week",
+   "2026-11-10": "Reading week",
+   "2026-11-11": "Reading week",
+   "2026-11-12": "Reading week",
+   "2026-11-13": "Reading week"
+  }
+ },
+ "courses": {
+  "CS 210": {
+   "meets": [
+    {
+     "day": 1,
+     "from": "10:00",
+     "to": "10:50",
+     "kind": "Lecture",
+     "where": "Hall 2"
+    },
+    {
+     "day": 3,
+     "from": "10:00",
+     "to": "10:50",
+     "kind": "Lecture",
+     "where": "Hall 2"
+    },
+    {
+     "day": 5,
+     "from": "10:00",
+     "to": "10:50",
+     "kind": "Lecture",
+     "where": "Hall 2"
+    },
+    {
+     "day": 4,
+     "from": "15:00",
+     "to": "16:50",
+     "kind": "Lab"
+    }
+   ],
+   "ai_rules": "Allowed for explaining ideas if you cite it. Not allowed for writing assignment code.",
+   "topics": [
+    {
+     "id": "trees",
+     "name": "Binary search trees",
+     "when": "Weeks 5 to 6",
+     "summary": "Every left child is smaller and every right child is bigger, so each comparison throws away one side of the tree.",
+     "ideas": [
+      {
+       "term": "Height",
+       "means": "The longest path from the root down. It decides how slow a search can get."
+      },
+      {
+       "term": "In-order traversal",
+       "means": "Left, node, right. In a search tree this visits the keys in sorted order."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Insert and search by hand"
+      },
+      {
+       "id": "c2",
+       "text": "Delete a node with two children"
+      },
+      {
+       "id": "c3",
+       "text": "Explain why a sorted input makes a slow tree"
+      }
+     ],
+     "diagram": {
+      "nodes": [
+       {
+        "id": "8",
+        "x": 200,
+        "y": 30,
+        "label": "8",
+        "w": 70
+       },
+       {
+        "id": "3",
+        "x": 110,
+        "y": 110,
+        "label": "3",
+        "w": 70
+       },
+       {
+        "id": "12",
+        "x": 290,
+        "y": 110,
+        "label": "12",
+        "w": 70
+       },
+       {
+        "id": "1",
+        "x": 60,
+        "y": 190,
+        "label": "1",
+        "w": 70
+       },
+       {
+        "id": "6",
+        "x": 160,
+        "y": 190,
+        "label": "6",
+        "w": 70
+       },
+       {
+        "id": "9",
+        "x": 240,
+        "y": 190,
+        "label": "9",
+        "w": 70
+       },
+       {
+        "id": "15",
+        "x": 340,
+        "y": 190,
+        "label": "15",
+        "w": 70
+       }
+      ],
+      "edges": [
+       {
+        "from": "8",
+        "to": "3"
+       },
+       {
+        "from": "8",
+        "to": "12"
+       },
+       {
+        "from": "3",
+        "to": "1"
+       },
+       {
+        "from": "3",
+        "to": "6"
+       },
+       {
+        "from": "12",
+        "to": "9"
+       },
+       {
+        "from": "12",
+        "to": "15"
+       }
+      ],
+      "steps": [
+       {
+        "say": "Search for 9. Start at the root, 8.",
+        "on": [
+         "8"
+        ]
+       },
+       {
+        "say": "9 is bigger than 8, so everything on the left is ruled out. Go right.",
+        "on": [
+         "8",
+         "12"
+        ]
+       },
+       {
+        "say": "9 is smaller than 12, so go left. Found it in three comparisons.",
+        "on": [
+         "8",
+         "12",
+         "9"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "hash",
+     "name": "Hash tables",
+     "when": "Weeks 7 to 8",
+     "summary": "A hash function turns a key into a position, so lookups do not depend on how many items there are.",
+     "ideas": [
+      {
+       "term": "Collision",
+       "means": "Two keys land in the same bucket."
+      },
+      {
+       "term": "Load factor",
+       "means": "Items divided by buckets. When it grows, resize."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Trace inserts with chaining"
+      },
+      {
+       "id": "c2",
+       "text": "Say when lookup stops being constant time"
+      }
+     ],
+     "diagram": {
+      "nodes": [
+       {
+        "id": "k",
+        "x": 60,
+        "y": 100,
+        "label": "\"cat\"",
+        "w": 90
+       },
+       {
+        "id": "h",
+        "x": 190,
+        "y": 100,
+        "label": "hash",
+        "w": 80
+       },
+       {
+        "id": "b0",
+        "x": 330,
+        "y": 30,
+        "label": "bucket 0",
+        "w": 100
+       },
+       {
+        "id": "b1",
+        "x": 330,
+        "y": 100,
+        "label": "bucket 1",
+        "w": 100
+       },
+       {
+        "id": "b2",
+        "x": 330,
+        "y": 170,
+        "label": "bucket 2",
+        "w": 100
+       }
+      ],
+      "edges": [
+       {
+        "from": "k",
+        "to": "h"
+       },
+       {
+        "from": "h",
+        "to": "b1"
+       }
+      ],
+      "steps": [
+       {
+        "say": "A key goes into the hash function.",
+        "on": [
+         "k",
+         "h"
+        ]
+       },
+       {
+        "say": "The hash, modulo the table size, picks one bucket. No searching needed.",
+        "on": [
+         "h",
+         "b1"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "graphs",
+     "name": "Graph search",
+     "when": "Weeks 10 to 11",
+     "summary": "Breadth-first search explores in rings and finds the shortest path by number of edges. Depth-first search follows one path to its end.",
+     "ideas": [
+      {
+       "term": "Visited set",
+       "means": "Stops the search going round a cycle forever."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Run both searches on paper"
+      },
+      {
+       "id": "c2",
+       "text": "Pick the right one for a problem"
+      }
+     ]
+    }
+   ]
+  },
+  "MATH 125": {
+   "meets": [
+    {
+     "day": 1,
+     "from": "09:00",
+     "to": "09:50",
+     "kind": "Lecture",
+     "where": "Hall 5"
+    },
+    {
+     "day": 3,
+     "from": "09:00",
+     "to": "09:50",
+     "kind": "Lecture",
+     "where": "Hall 5"
+    },
+    {
+     "day": 5,
+     "from": "09:00",
+     "to": "09:50",
+     "kind": "Lecture",
+     "where": "Hall 5"
+    }
+   ],
+   "topics": [
+    {
+     "id": "elim",
+     "name": "Gaussian elimination",
+     "when": "Weeks 2 to 3",
+     "summary": "Simplify a system one row at a time without changing its solutions.",
+     "ideas": [
+      {
+       "term": "Pivot",
+       "means": "The first non-zero entry in a row."
+      },
+      {
+       "term": "Free variable",
+       "means": "A column with no pivot. It means infinitely many solutions, if there are any."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Reduce a 3 by 3 system"
+      },
+      {
+       "id": "c2",
+       "text": "Tell no solution from many solutions"
+      }
+     ],
+     "diagram": {
+      "nodes": [
+       {
+        "id": "a",
+        "x": 80,
+        "y": 40,
+        "label": "Augmented matrix",
+        "w": 150
+       },
+       {
+        "id": "b",
+        "x": 280,
+        "y": 40,
+        "label": "Row echelon form",
+        "w": 150
+       },
+       {
+        "id": "c",
+        "x": 280,
+        "y": 140,
+        "label": "Back substitute",
+        "w": 150
+       },
+       {
+        "id": "d",
+        "x": 80,
+        "y": 140,
+        "label": "Solution",
+        "w": 150
+       }
+      ],
+      "edges": [
+       {
+        "from": "a",
+        "to": "b"
+       },
+       {
+        "from": "b",
+        "to": "c"
+       },
+       {
+        "from": "c",
+        "to": "d"
+       }
+      ],
+      "steps": [
+       {
+        "say": "Write the system as one matrix, constants on the right.",
+        "on": [
+         "a"
+        ]
+       },
+       {
+        "say": "Use row operations to put zeros below each pivot.",
+        "on": [
+         "b"
+        ]
+       },
+       {
+        "say": "Solve from the bottom row up.",
+        "on": [
+         "c",
+         "d"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "inv",
+     "name": "Matrix inverses",
+     "when": "Weeks 4 to 5",
+     "summary": "An inverse undoes a matrix. It exists only when the determinant is not zero.",
+     "ideas": [
+      {
+       "term": "Singular",
+       "means": "Has no inverse."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Find an inverse by row reduction"
+      },
+      {
+       "id": "c2",
+       "text": "List three tests for invertibility"
+      }
+     ]
+    }
+   ]
+  },
+  "PHYS 144": {
+   "meets": [
+    {
+     "day": 2,
+     "from": "11:00",
+     "to": "12:20",
+     "kind": "Lecture",
+     "where": "Lab wing"
+    },
+    {
+     "day": 4,
+     "from": "11:00",
+     "to": "12:20",
+     "kind": "Lecture",
+     "where": "Lab wing"
+    },
+    {
+     "day": 3,
+     "from": "14:00",
+     "to": "16:50",
+     "kind": "Lab"
+    }
+   ],
+   "topics": [
+    {
+     "id": "newton",
+     "name": "Forces and friction",
+     "when": "Weeks 4 to 6",
+     "summary": "Draw every force on one object, then add them up along each axis.",
+     "ideas": [
+      {
+       "term": "Static friction",
+       "means": "Matches the push, up to a limit."
+      },
+      {
+       "term": "Normal force",
+       "means": "The push of a surface, at a right angle to it."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Draw a free-body diagram"
+      },
+      {
+       "id": "c2",
+       "text": "Solve a block on a slope"
+      }
+     ]
+    }
+   ]
+  },
+  "PHIL 110": {
+   "meets": [
+    {
+     "day": 2,
+     "from": "13:00",
+     "to": "14:20",
+     "kind": "Lecture"
+    },
+    {
+     "day": 4,
+     "from": "13:00",
+     "to": "14:20",
+     "kind": "Lecture"
+    }
+   ],
+   "ai_rules": "Not allowed on papers.",
+   "topics": [
+    {
+     "id": "valid",
+     "name": "Validity and soundness",
+     "when": "Weeks 1 to 3",
+     "summary": "A valid argument cannot have true premises and a false conclusion. A sound one is valid and its premises are true.",
+     "ideas": [
+      {
+       "term": "Counterexample",
+       "means": "A case where the premises hold and the conclusion fails."
+      }
+     ],
+     "can": [
+      {
+       "id": "c1",
+       "text": "Test an argument for validity"
+      },
+      {
+       "id": "c2",
+       "text": "Build a counterexample"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

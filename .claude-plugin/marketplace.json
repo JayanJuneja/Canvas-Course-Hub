@@ -1,0 +1,6 @@
+{
+  "name": "course-hub",
+  "description": "A Canvas course dashboard for students",
+  "owner": { "name": "Jayan Juneja" },
+  "plugins": [{ "name": "course-hub", "source": "./", "description": "Sync your Canvas courses and build one web app for all of them." }]
+}

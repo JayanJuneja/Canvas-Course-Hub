@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Course hub</title>
+<meta name="claude:search" content="One app for all of a student's courses: countdown rings to the next due item, a week timetable, a month calendar of due dates, marks with a what-if grade calculator, announcements, and study topics with checklists and step-by-step diagrams. A yellow home screen and a colour for each course. Also a course dashboard or semester planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd43b'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%2314151c' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Display;font-weight:700;src:url(data:font/woff2;base64,/*{FONT}*/) format("woff2")}
+:root{color-scheme:light dark;--field:light-dark(#ffd43b,#3a300c);--bg:light-dark(#fff,#111216);--alt:light-dark(#f5f5f1,#1a1b21);--ink:light-dark(#14151c,#f1f1ec);--soft:light-dark(#555866,#b3b5bf);--line:light-dark(#d9dbe3,#363842);--link:light-dark(#1f3fe0,#a5b5ff);--hot:light-dark(#b3341a,#ff9a80);--bar:54px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,nav a{font-family:Display,system-ui,sans-serif;font-weight:700}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.015em}h2{font-size:25px;line-height:1.15;margin-bottom:12px}h3{font-size:19px;line-height:1.25}
+a{color:var(--link)}small,.soft{color:var(--soft);font-size:14px}
+nav{position:sticky;top:0;z-index:5;height:var(--bar);display:flex;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(8px,calc((100vw - 1200px)/2));overflow-x:auto}
+nav a{flex:0 0 auto;padding:0 18px;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav a[aria-current]{background:var(--c,var(--field));color:#fff}nav a.my[aria-current]{color:var(--ink)}
+nav a:not([aria-current]):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}nav a:focus-visible{outline-offset:-4px}
+.band{padding:clamp(24px,3.6vw,44px) max(16px,calc((100vw - 1168px)/2))}.field{background:var(--field)}.alt{background:var(--alt)}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end;margin-bottom:20px}.top p{font-size:18px;margin-top:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.35;cursor:default}
+.ar{width:44px;padding:0;display:grid;place-items:center}svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;margin-bottom:16px}.row h2{margin:0}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:clamp(8px,1.4vw,18px);margin-top:clamp(20px,3vw,32px)}
+.rings a{background:var(--c);color:#fff;border-radius:14px;padding:16px 10px 14px;text-decoration:none;text-align:center;display:grid;gap:8px;justify-items:center;align-content:start;font-weight:600;line-height:1.25}
+.rings a:hover{outline:3px solid var(--ink);outline-offset:2px}.rings b{font:700 19px Display,system-ui,sans-serif}
+.pc{background:#fff;color:#14151c;border-radius:6px;padding:1px 7px;font-size:16px;white-space:nowrap}.rings svg{width:min(116px,100%)}.rings circle{fill:none;stroke:#fff;stroke-width:9}.rings .bg{opacity:.25}
+.rings text{fill:#fff;font:700 36px Display,system-ui,sans-serif}.rings .u{font:600 13px system-ui,sans-serif}
+.tt{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:0 clamp(3px,.6vw,8px)}
+.tt .h{text-align:center;font-weight:600;padding:4px 0;margin-bottom:12px;border-radius:6px;font-size:15px}.tt .h.now{background:var(--ink);color:var(--bg)}
+.day,.hrs{position:relative;height:calc(var(--n)*32px)}.day{background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 32px)}
+.day a{position:absolute;inset-inline:0;background:var(--c);color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;font-size:14px;line-height:1.4;text-decoration:none;overflow:hidden}.day a small{color:#fff;font-weight:500;font-size:13px}.day a:hover{text-decoration:underline}
+.day .no{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--alt);border-radius:6px;color:var(--soft);font-size:14px}
+.hrs span{position:absolute;right:2px;transform:translateY(-50%);font-size:13px;color:var(--soft)}
+.busy{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,.8vw,10px);align-items:end}
+.busy a{display:grid;gap:3px;text-decoration:none;color:var(--ink);text-align:center;font-size:13px;font-weight:600}.busy i{display:block;height:13px;border-radius:3px;background:var(--c)}.busy i.x{height:40px}
+.busy span{padding:4px 0;border-radius:5px;line-height:1.2;min-height:40px}.busy .now span{background:var(--ink);color:var(--bg)}
+.wd,.mon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wd{text-align:center;font-weight:600;font-size:14px;padding-bottom:6px}
+.mon button{border:0;border-radius:8px;background:var(--bg);min-height:clamp(84px,9.5vw,112px);padding:5px;display:grid;gap:3px;align-content:start;text-align:start;font-size:13px;line-height:1.3}
+.mon button.off{background:var(--alt);color:var(--soft)}.mon button[aria-pressed=true]{outline:3px solid var(--ink);color:var(--ink)}.mon .n{font-size:15px;padding:0 5px;justify-self:start;border-radius:6px}.mon .now .n{background:var(--ink);color:var(--bg)}
+.mon em{font-style:normal;font-weight:500;color:var(--soft);overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.chip{background:var(--c);color:#fff;border:1.5px solid var(--c);border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chip.est{background:transparent;color:var(--ink);border:1.5px dashed var(--k)}.chip.fin{text-decoration:line-through;opacity:.55}
+.pick button{border-color:var(--k,var(--ink))}.pick button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}.pick button:first-child[aria-pressed=true]{color:var(--bg)}
+.key{display:flex;gap:16px;font-size:14px;margin-top:12px;--c:#555866;--k:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}.gap{display:grid;gap:34px}
+ul{list-style:none;padding:0}.rows>li{border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:54px;padding:7px 0}.rows>li:last-child{border-bottom:1px solid var(--line)}
+.tag{flex:none;background:var(--c);color:#fff;border-radius:6px;font-weight:700;font-size:13px;padding:4px 8px;text-decoration:none;min-width:84px;text-align:center}
+.grow{flex:1}.grow small{display:block}time{flex:none;text-align:right;font-size:14px;color:var(--soft)}time b{display:block;color:var(--ink);font-size:15px}time.soon b,.bad{color:var(--hot)}
+.big{font-size:clamp(28px,4.4vw,42px);line-height:1.1;display:block}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--c,var(--link))}
+.mk{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.mk .bar{grid-column:1/-1;margin-top:4px}.mk b{font-family:Display;font-size:19px}.mk:hover span{text-decoration:underline}
+.hero{background:var(--c);color:#fff}.hero small,.hero .soft,.hero a{color:#fff}.hero .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 40px;margin-top:26px}.hero .bar{background:#ffffff45}.hero .bar i{background:#fff}
+.load{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(2px,.6vw,8px);align-items:end}
+.load div{text-align:center;font-size:12px;color:var(--soft)}.load .col{height:120px;display:flex;flex-direction:column;justify-content:end;gap:2px}.load i{display:block;background:var(--c);border-radius:3px;min-height:5px}.load i.got{opacity:.38}.load .now b{background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 5px}.load b{font-weight:600}
+.g{border-top:1px solid var(--line)}.g:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:12px;font-weight:600}summary::before{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}details[open]>summary::before{transform:rotate(45deg)}summary::-webkit-details-marker{display:none}summary .r{margin-left:auto;color:var(--soft);font-weight:500;font-size:15px;text-align:right}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;padding:6px 0 6px 20px;min-height:52px}.it .v{text-align:right;white-space:nowrap}
+input[type=number]{font:inherit;width:84px;min-height:42px;border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;text-align:right;background:var(--bg);color:var(--ink)}input.try{border-style:dashed;border-color:var(--link)}
+label.ck{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;flex:1}input[type=checkbox]{accent-color:var(--c,var(--link));width:21px;height:21px;flex:none;margin:0}label.ck:has(:checked) span{color:var(--soft)}
+.box{background:var(--alt);border-radius:12px;padding:20px 22px;position:sticky;top:74px}
+.topic{padding:0 0 26px 20px;display:grid;gap:18px}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;align-items:start}
+dt{font-weight:600}dd{color:var(--soft);margin-bottom:12px}
+.viz{background:var(--alt);border-radius:12px;padding:18px}.viz svg{display:block;width:100%;max-width:560px;margin:auto}.viz p{min-height:3em;margin:10px 0}
+svg text{font:600 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}svg rect{fill:var(--bg);stroke:var(--c);stroke-width:1.8}svg .on rect{fill:var(--c)}svg .on text{fill:#fff}svg line{stroke:var(--soft);stroke-width:1.8}svg .el{font-size:12px;fill:var(--soft);paint-order:stroke;stroke:var(--alt);stroke-width:5px}
+.pre{white-space:pre-line;max-width:75ch}footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(prefers-color-scheme:dark){.day a,.rings a,.tag,.busy i,.chip:not(.est){box-shadow:inset 0 0 0 1px #fff4}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.box{position:static;order:-1}}
+@media(max-width:640px){.tt{grid-template-columns:22px repeat(5,minmax(0,1fr))}.tt .h{font-size:13px}.day a{padding:3px;font-size:10.5px;white-space:nowrap}.rows time{max-width:104px}.day a small{display:none}.rings{grid-template-columns:repeat(2,minmax(0,1fr))}.wd,.mon{gap:2px}.mon button{padding:4px 2px;min-height:74px}.mon .chip{padding:0 2px;font-size:10.5px;text-overflow:clip}.mon .w,.mon em{display:none}.busy a{font-size:11px}.busy .sk{visibility:hidden}.it{padding-left:0}.topic{padding-left:0}.tag{min-width:0}.load .sk{visibility:hidden}nav a{padding:0 14px}nav .my span{display:none}}
+</style></head><body>
+<nav id="nav" aria-label="Courses"></nav>
+<main id="main"></main>
+<footer class="band"><div class="ctl" style="justify-content:space-between"><span id="foot" role="status"></span><button id="sync" hidden>Sync now</button></div></footer>
+<script>/*{GRADES}*/</script>
+<script>
+{
+const D = /*{DATA}*/, ST = /*{STUDY}*/, LIVE = /*{LIVE}*/;
+const PAL = ['#1f3fe0', '#a5155c', '#0b5a63', '#b3341a', '#5a2ca0', '#2c6a1f', '#14163a', '#7a4b00'];
+const $ = (s, r = document) => r.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const link = u => /^https?:\/\//i.test(u || '') ? esc(u) : '';
+/* A study.json key fits a course by id, by code, or when the Canvas code contains it: "CS 210" fits "CS 210 (LEC A1)". */
+const flat = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, ''), fits = (key, c) => key === c.id || key === c.code || new RegExp(flat(key) + '(?!\\d)').test(flat(c.code));
+const plan = ST.courses || {}, keyOf = c => plan[c.id] ? c.id : plan[c.code] ? c.code : Object.keys(plan).find(k => fits(k, c));
+const stubs = Object.keys(plan).filter(k => plan[k].planned && !D.courses.some(c => keyOf(c) === k)).map(k => ({ id: flat(k), code: k, name: '', teachers: [], score: null, grade: null, hidden: false, weighted: false, syllabus: '', groups: [], modules: [], news: [], stub: true }));
+/* k is what topic ticks hang on. It stays the same when a planned course appears on Canvas. */
+const C = [...D.courses, ...stubs].map((c, n) => { const key = c.stub ? c.code : keyOf(c), s = plan[key] || {}, k = flat(key || c.id);
+  const items = c.groups.flatMap(g => g.items.map(i => ({ ...i, c: c.id, g })));
+  /* A date from the outline goes once Canvas has the same thing: same kind and number, or the same name. */
+  const same = (a, b) => { const kind = t => { t = t.toLowerCase(); if (/\bfinal\b(.*\bexam)?/.test(t) && !/essay|paper|project|report/.test(t)) return 'final'; const m = t.match(/\b(assignment|quiz|lab|reading|midterm|homework|part|paper)\s*#?\s*(\d+)?/); return m && (m[2] || m[1] === 'midterm') ? m[1] + (+m[2] || '') : ''; }; return flat(a) === flat(b) || (kind(a) && kind(a) === kind(b)); };
+  const extra = (s.expected || []).filter(e => !items.some(i => same(i.name, e.name))).map(e => ({ id: 'x-' + flat(e.name), k, c: c.id, g: { items: [], weight: 0 }, name: e.name, due: e.date + 'T23:59:00', day: true, share: e.weight, est: e.estimate, points: null, url: null, score: null, status: 'open', counts: false, extra: true }));
+  return { ...c, k, s, code: s.code || (key && !plan[c.id] ? key : c.code), name: s.name || c.name, color: /^#[0-9a-f]{6}$/i.test(s.color || '') ? s.color : PAL[n % PAL.length], topics: s.topics || [], meets: s.meets || [], teachers: c.teachers.length ? c.teachers : s.teachers || [], items: [...items, ...extra] }; });
+const by = Object.fromEntries(C.map(c => [c.id, c])), T = ST.term || {}, OFF = T.off || {};
+
+/* ---------- dates: Canvas sends UTC, the page shows the reader's own time ---------- */
+const pad = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const add = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const clockNow = () => D.demo_now ? new Date(D.demo_now) : new Date(), today = () => iso(clockNow());
+const away = s => Math.round((parse(s) - parse(today())) / 864e5), on = i => i.due ? iso(new Date(i.due)) : null;
+const show = (s, o = { weekday: 'short', month: 'short', day: 'numeric' }) => parse(s).toLocaleDateString('en-CA', o);
+const time = d => new Date(d).toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
+const hrs = t => { const [h, m] = t.split(':').map(Number); return h + m / 60; }, h12 = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + ':' + pad(m); };
+const monday = s => add(s, -((parse(s).getDay() + 6) % 7)), rel = n => n < 0 ? 'date passed' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+const r1 = n => String(Math.round(n * 10) / 10);
+
+/* ---------- ticks, what-if marks and goals: kept in this browser, and in the artifact's own database when published as one ---------- */
+const KEY = 'course-hub' + (D.demo_now ? '-demo' : ''); let S = { done: {}, what: {}, goal: {} };
+try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
+let remote = null; const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} remote?.(); };
+const V = { week: null, month: '', day: '', pick: 'all', all: false, step: {} };
+const firstWeek = () => { const t = today(), d = parse(t).getDay(); let m = monday(d === 0 || d === 6 ? add(t, 2) : t); if (T.first && m < monday(T.first)) m = monday(T.first); if (T.last && m > monday(T.last)) m = monday(T.last); return m; };
+
+/* ---------- marks ---------- */
+const whatKey = i => (i.extra ? i.k : i.c) + ':' + i.id;
+const real = i => i.score, guess = i => { if (i.score !== null) return i.score; const w = S.what[i.c + ':' + i.id]; return typeof w === 'number' ? w : null; };
+const withC = c => ({ ...c, groups: c.groups.map(g => ({ ...g, items: g.items.map(i => ({ ...i, c: c.id })) })) });
+const now = c => c.score ?? (c.hidden ? null : Grades.course(withC(c), real));
+const over = i => i.status === 'open' || i.status === 'missing';
+const learnt = c => { const a = c.topics.flatMap(t => (t.can || []).map(s => c.k + ':' + t.id + ':' + s.id)); return [a.filter(k => S.done[k]).length, a.length]; };
+
+/* ---------- home: rings, week, busy weeks ---------- */
+const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`, LEFT = icon('M15 5l-7 7 7 7'), RIGHT = icon('M9 5l7 7-7 7');
+const meets = (c, day) => c.meets.filter(m => m.day === day), every = () => C.flatMap(c => c.items).filter(i => i.due).sort((a, b) => new Date(a.due) - new Date(b.due));
+const todo = i => over(i) && !S.done[whatKey(i)], edge = c => `light-dark(${c},color-mix(in srgb,${c} 45%,#fff))`;
+function nextClass() {
+  const t = today(), n = clockNow(), h = n.getHours() + n.getMinutes() / 60;
+  if (T.first && t < T.first) { const k = away(T.first); return 'Classes start ' + (k === 1 ? 'tomorrow' : 'in ' + k + ' days'); }
+  for (let k = 0; k < 14; k++) { const d = add(t, k); if ((T.last && d > T.last) || OFF[d]) continue;
+    const x = C.flatMap(c => meets(c, parse(d).getDay() || 7).map(m => ({ c, m }))).filter(x => k || hrs(x.m.to) > h).sort((a, b) => hrs(a.m.from) - hrs(b.m.from))[0];
+    if (x) return `${x.c.code}${x.m.kind && x.m.kind !== 'Lecture' ? ' ' + x.m.kind.toLowerCase() : ''} ${!k && hrs(x.m.from) <= h ? 'until ' + h12(x.m.to) : (k === 0 ? 'at ' : k === 1 ? 'tomorrow, ' : show(d, { weekday: 'long' }) + ', ') + h12(x.m.from)}`; }
+  return T.last && t > T.last ? 'Classes are over' : 'Your courses';
+}
+function rings() {
+  const l = every().filter(i => todo(i) && on(i) >= today()), len = 2 * Math.PI * 50;
+  return C.map(c => { const i = l.find(x => x.c === c.id), n = i ? away(on(i)) : 0, m = now(c), pc = m === null ? '' : Math.round(m) + '%', left = Math.max(.03, 1 - Math.min(n, 28) / 28);
+    return `<a href="#${c.id}" style="--c:${c.color}" aria-label="${esc(c.code + ': ' + (i ? i.name + (i.est ? ', estimated' : '') + ', ' + show(on(i)) + ', ' + rel(n) : 'nothing due') + (pc ? ', mark so far ' + pc : ''))}"><b>${esc(c.code)}${pc ? ` <span class="pc">${pc}</span>` : ''}</b><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50"/>${i ? `<circle cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="${left * len} ${len}"/><text x="60" y="66">${n ? (i.est ? '~' : '') + n : 'Now'}</text><text class="u" x="60" y="85">${n === 0 ? 'today' : n === 1 ? 'day' : 'days'}</text>` : '<path d="M42 61l12 12 25-27" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'}</svg><span>${i ? esc(i.name) : 'Nothing due'}</span></a>`; }).join('');
+}
+function week() {
+  const m = C.flatMap(c => c.meets); if (!m.length) return '';
+  const w = V.week ||= firstWeek(), days = [0, 1, 2, 3, 4].map(n => add(w, n)), a = Math.floor(Math.min(...m.map(x => hrs(x.from)))), b = Math.ceil(Math.max(...m.map(x => hrs(x.to)))), y = h => (h - a) / (b - a) * 100;
+  return `<section class="band"><div class="row"><h2>${w === monday(today()) ? 'This week' : 'Week of ' + show(w, { month: 'long', day: 'numeric' })}</h2><div class="ctl"><button class="ar" data-week="-7" aria-label="Previous week" ${T.first && w <= monday(T.first) ? 'disabled' : ''}>${LEFT}</button><button class="ar" data-week="7" aria-label="Next week" ${T.last && w >= monday(T.last) ? 'disabled' : ''}>${RIGHT}</button></div></div>
+  <div class="tt" style="--n:${b - a}"><span></span>${days.map(d => `<div class="h ${d === today() ? 'now' : ''}">${show(d, { weekday: 'short' })} ${parse(d).getDate()}</div>`).join('')}
+  <div class="hrs">${Array.from({ length: Math.ceil((b - a) / 2) }, (_, k) => a + k * 2).map(h => `<span style="top:${y(h)}%">${h % 12 || 12}</span>`).join('')}</div>${days.map((d, k) => `<div class="day">${OFF[d] ? `<div class="no">${esc(OFF[d])}</div>` : (T.first && d < T.first) || (T.last && d > T.last) ? '' : C.flatMap(c => meets(c, k + 1).map(x => `<a href="#${c.id}" style="--c:${c.color};top:${y(hrs(x.from))}%;height:calc(${(hrs(x.to) - hrs(x.from)) / (b - a) * 100}% - 1px)" title="${esc(c.code + ' ' + (x.kind || 'Class') + ', ' + h12(x.from) + ' to ' + h12(x.to) + (x.where ? ', ' + x.where : ''))}">${esc(c.code)}${x.kind && x.kind !== 'Lecture' ? ' ' + esc(x.kind) : ''} <small>${h12(x.from)}</small></a>`)).join('')}</div>`).join('')}</div></section>`;
+}
+const isExam = i => /\b(midterm|final exam|exam)\b/i.test(i.name);
+function busy() {
+  const l = every(); if (!l.length) return ''; let was = '';
+  const a = monday(T.first && T.first < on(l[0]) ? T.first : on(l[0])), end = T.last && T.last > on(l.at(-1)) ? T.last : on(l.at(-1)), wk = []; for (let d = a; d <= end && wk.length < 24; d = add(d, 7)) wk.push(d);
+  return `<section class="band" style="padding-top:0"><h2>Busy weeks</h2><div class="busy">${wk.map((w, k) => { const x = l.filter(i => on(i) >= w && on(i) < add(w, 7)), m = show(w, { month: 'short' }), first = m !== was; was = m;
+    return `<a href="#calendar" data-month="${w.slice(0, 7)}" class="${w === monday(today()) ? 'now' : ''}" aria-label="${esc(show(w, { month: 'long', day: 'numeric' }) + ': ' + (x.map(i => by[i.c].code + ' ' + i.name).join(', ') || 'nothing due'))}">${x.map(i => `<i class="${isExam(i) ? 'x' : ''}" style="--c:${by[i.c].color}" title="${esc(by[i.c].code + ' ' + i.name)}"></i>`).join('')}<span class="${k % 2 && !first ? 'sk' : ''}">${parse(w).getDate()}${first ? '<br>' + m : ''}</span></a>`; }).join('')}</div></section>`;
+}
+const home = () => `<section class="band field"><h1>${esc(nextClass())}</h1><div class="rings">${rings() || '<p>No courses yet.</p>'}</div></section>${week()}${busy()}`;
+
+/* ---------- calendar ---------- */
+const dueRow = (i, tag) => { const c = by[i.c], d = on(i), n = away(d), k = whatKey(i), done = S.done[k] || !over(i); return `<li style="--c:${c.color}">${tag ? `<a class="tag" href="#${c.id}">${esc(c.code)}</a>` : ''}<label class="ck"><input type="checkbox" data-done="${esc(k)}" ${done ? 'checked' : ''} ${over(i) ? '' : 'disabled'}><span class="grow">${esc(i.name)}<small>${i.status === 'missing' ? '<span class="bad">Missing</span>' : i.status === 'submitted' ? 'Handed in' : i.extra ? (i.est ? 'Estimated date' : 'From the outline') + (i.share ? ', ' + r1(i.share) + '% of the mark' : '') : i.points ? r1(i.points) + ' points' : ''}${link(i.url) ? ` <a href="${link(i.url)}">Open in Canvas</a>` : ''}</small></span></label><time class="${n <= 3 && !done ? 'soon' : ''}"><b>${show(d)}</b>${i.day ? '' : time(i.due) + ', '}${rel(n)}</time></li>`; };
+const coming = l => l.filter(i => i.due && ((i.status === 'open' && on(i) >= today()) || i.status === 'missing' || (i.status === 'submitted' && on(i) >= today()))).sort((a, b) => new Date(a.due) - new Date(b.due));
+const mstep = (m, n) => { const [y, k] = m.split('-').map(Number); return iso(new Date(y, k - 1 + n, 1)).slice(0, 7); };
+function calendar() {
+  const l = every(), all = l.filter(i => V.pick === 'all' || i.c === V.pick), ends = [T.first, T.last, today(), l[0] && on(l[0]), l.at(-1) && on(l.at(-1))].filter(Boolean).map(d => d.slice(0, 7)).sort(), m = V.month ||= today().slice(0, 7), first = m + '-01', wide = innerWidth > 640, max = wide ? 4 : 3, cells = [];
+  for (let k = (parse(first).getDay() + 6) % 7; k > 0; k--) cells.push('<span></span>');
+  for (let d = first; d.slice(0, 7) === m; d = add(d, 1)) { const x = all.filter(i => on(i) === d), cut = x.length > max ? max - 1 : max;
+    cells.push(`<button data-day="${d}" class="${OFF[d] ? 'off' : ''} ${d === today() ? 'now' : ''}" aria-pressed="${V.day === d}" aria-label="${esc(show(d, { weekday: 'long', month: 'long', day: 'numeric' }) + ': ' + (x.map(i => by[i.c].code + ' ' + i.name).join(', ') || OFF[d] || 'nothing due'))}"><span class="n">${parse(d).getDate()}</span>${OFF[d] ? `<em>${esc(OFF[d])}</em>` : ''}${x.slice(0, cut).map(i => `<span class="chip ${i.est ? 'est' : ''} ${todo(i) ? '' : 'fin'}" style="--c:${by[i.c].color};--k:${edge(by[i.c].color)}">${esc(by[i.c].code)}<span class="w"> ${esc(i.name)}</span></span>`).join('')}${x.length > cut ? `<span style="padding:0 4px">+${x.length - cut}</span>` : ''}</button>`); }
+  const shown = V.day ? all.filter(i => on(i) === V.day) : coming(all), cut = V.all || V.day ? shown : shown.slice(0, 7);
+  const ch = (D.changes || []).slice(0, 6).map(x => `<li><span class="grow">${link(x.url) ? `<a href="${link(x.url)}">${esc(x.text)}</a>` : esc(x.text)}<small>${esc(by[x.course]?.code || '')}, ${show(iso(new Date(x.at)), { month: 'short', day: 'numeric' })}</small></span></li>`).join('');
+  return `<section class="band field"><div class="row"><h1>${show(first, { month: 'long', year: 'numeric' })}</h1><div class="ctl"><button class="ar" data-mstep="-1" aria-label="Previous month" ${m <= ends[0] ? 'disabled' : ''}>${LEFT}</button><button class="ar" data-mstep="1" aria-label="Next month" ${m >= ends.at(-1) ? 'disabled' : ''}>${RIGHT}</button></div></div>
+  <div class="ctl pick" style="margin-bottom:16px">${[{ id: 'all', code: 'All' }, ...C].map(c => `<button data-pick="${esc(c.id)}" aria-pressed="${V.pick === c.id}" ${c.color ? `style="--c:${c.color};--k:${edge(c.color)}"` : ''}>${esc(c.code)}</button>`).join('')}</div>
+  <div class="wd">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span>${d}</span>`).join('')}</div><div class="mon">${cells.join('')}</div>${l.some(i => i.est) ? '<div class="key"><span class="chip">Confirmed</span><span class="chip est">Estimate</span></div>' : ''}</section>
+  <section class="band two"><div><div class="row"><h2>${V.day ? show(V.day, { weekday: 'long', month: 'long', day: 'numeric' }) : 'Coming up'}</h2>${V.day ? '<button data-day="">Show all upcoming</button>' : ''}</div><ul class="rows">${cut.map(i => dueRow(i, 1)).join('') || '<li>Nothing due.</li>'}</ul>${!V.day && shown.length > 7 ? `<button data-more style="margin-top:16px">${V.all ? 'Show fewer' : 'Show all ' + shown.length}</button>` : ''}</div><div><h2>What changed</h2>${ch ? `<ul class="rows">${ch}</ul>` : '<p class="soft">New marks and moved dates show here after a sync.</p>'}</div></section>`;
+}
+
+/* ---------- one course ---------- */
+function load(c) {
+  const l = c.items.filter(i => i.due && (i.points || i.share)); if (l.length < 2) return '';
+  const ds = l.map(on).sort(), a = monday(T.first && T.first < ds[0] ? T.first : ds[0]), end = ds.at(-1), wk = []; for (let d = a; d <= end && wk.length < 30; d = add(d, 7)) wk.push(d);
+  /* Height is each item's share of the final mark: its group's weight split by points. */
+  const share = i => { const p = i.g.items.reduce((s, x) => s + (x.counts ? x.points || 0 : 0), 0); return i.extra ? i.share : !i.counts ? 0 : c.weighted ? (p ? i.g.weight * i.points / p : 0) : i.points / l.reduce((s, x) => s + x.points, 0) * 100; };
+  const top = Math.max(...wk.map(w => l.filter(i => monday(on(i)) === w).reduce((s, i) => s + share(i), 0)), 1);
+  return `<section class="band alt"><h2>When the marks are earned</h2><div class="load">${wk.map((w, k) => { const x = l.filter(i => monday(on(i)) === w), s = x.reduce((n, i) => n + share(i), 0); return `<div class="${w === monday(today()) ? 'now' : ''}" title="${esc(x.map(i => i.name + ' ' + r1(share(i)) + '%').join(', '))}"><div class="col">${s >= 1 ? `<span>${Math.round(s)}%</span>` : ''}${x.filter(share).map(i => `<i class="${over(i) ? '' : 'got'}" style="height:${share(i) / top * 90}px"></i>`).join('')}</div><b class="${k % 2 ? 'sk' : ''}">${show(w, { month: 'short', day: 'numeric' })}</b></div>`; }).join('')}</div><p class="soft" style="margin-top:12px">Each block is one item, sized by its share of the final mark. Faded blocks are handed in.${l.some(i => i.est) ? ' Some dates and weights are estimates until the course posts its own.' : ''}</p></section>`;
+}
+function calc(c) {
+  const cc = withC(c), v = Grades.course(cc, guess), goal = S.goal[c.id] ?? 80, n = Grades.need(cc, guess, goal), tried = c.items.some(i => typeof S.what[whatKey(i)] === 'number' && i.score === null);
+  const say = !n ? 'Canvas has nothing to mark yet.' : n.secured ? `<span class="big">Secured</span>You reach ${r1(goal)}% even with zeros from here.` : n.most !== undefined ? `<span class="big">Out of reach</span>The most you can still get is ${r1(n.most)}%.` : `<span class="big">${r1(n.average)}%</span>is the average you need on everything still unmarked to finish with ${r1(goal)}%.`;
+  return `<div class="ctl" style="justify-content:space-between"><label for="goal"><b>My goal</b></label><span><input type="number" id="goal" data-goal="${c.id}" min="0" max="100" value="${goal}"> %</span></div><p style="margin:14px 0">${say}</p>${tried ? `<p style="border-top:1px solid var(--line);padding-top:14px">With your what-if marks: <b>${v === null ? 'no marks' : r1(v) + '%'}</b></p><button data-clear="${c.id}" style="margin-top:12px">Clear what-ifs</button>` : '<p class="soft">Type a mark next to anything unmarked to see what it would do.</p>'}`;
+}
+function marks(c) {
+  if (c.stub) return `<section class="band"><h2>Marks</h2><p>${D.synced ? 'This course was not on Canvas at the last sync. Marks show here once it is.' : 'Canvas is not linked yet. Marks show here after the first sync.'}</p></section>`;
+  if (D.source === 'feed') return `<section class="band"><h2>Marks</h2><p>This hub is linked through the calendar feed, which has due dates only. Link it with a Canvas token to see marks.</p></section>`;
+  return `<section class="band two" id="marks"><div><h2>Marks</h2>${c.groups.map(g => { const drops = [g.drop_lowest && 'lowest ' + g.drop_lowest + ' dropped', g.drop_highest && 'highest ' + g.drop_highest + ' dropped'].filter(Boolean).join(', '), only = Grades.course({ weighted: false, groups: [withC({ ...c, groups: [g] }).groups[0]] }, real);
+    return `<details class="g" open><summary><span>${esc(g.name)}${drops ? ` <small>${drops}</small>` : ''}</span><span class="r">${only === null ? '' : r1(only) + '%'}${c.weighted ? (only === null ? '' : ', ') + 'worth ' + r1(g.weight) + '%' : ''}</span></summary>${g.items.map(i => { const k = c.id + ':' + i.id, of = i.points ? ' / ' + r1(i.points) : ''; return `<div class="it"><span>${link(i.url) ? `<a href="${link(i.url)}">${esc(i.name)}</a>` : esc(i.name)}<br><small>${i.due ? show(on(i)) : 'No due date'}${i.late ? ', late' : ''}${i.counts ? '' : ', does not count'}</small></span><span class="v">${i.score !== null ? `<b>${r1(i.score)}</b>${of}` : i.status === 'excused' ? 'Excused' : i.points && i.counts ? `<input type="number" class="try" min="0" step="any" data-what="${esc(k)}" value="${S.what[k] ?? ''}" aria-label="What-if mark for ${esc(i.name)}">${of}` : i.status === 'submitted' ? 'Handed in' : '–'}</span></div>`; }).join('') || '<p class="soft" style="padding:0 0 14px 20px">Nothing posted here yet.</p>'}</details>`; }).join('') || '<p>No assignments on Canvas yet.</p>'}</div><div class="box" id="calc">${calc(c)}</div></section>`;
+}
+function diagram(c, t) {
+  const g = t.diagram, k = c.k + ':' + t.id, n = V.step[k] || 0, st = g.steps?.[n], N = Object.fromEntries(g.nodes.map(x => [x.id, x])), W = Math.max(...g.nodes.map(x => x.x + (x.w || 100) / 2)) + 10, H = Math.max(...g.nodes.map(x => x.y)) + 30, id = 'a' + k.replace(/\W/g, '_');
+  const cut = (a, b) => { const X = b.x - a.x, Y = b.y - a.y, q = Math.min(X ? ((a.w || 100) / 2 + 4) / Math.abs(X) : 9, Y ? 23 / Math.abs(Y) : 9); return [a.x + X * q, a.y + Y * q]; };
+  return `<div class="viz" data-viz="${esc(k)}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.edges.map(e => N[e.from].label + ' to ' + N[e.to].label).join('; '))}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs>${g.edges.map(e => { const a = cut(N[e.from], N[e.to]), b = cut(N[e.to], N[e.from]); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" marker-end="url(#${id})"/>${e.label ? `<text class="el" x="${(a[0] + b[0]) / 2}" y="${(a[1] + b[1]) / 2 + 4}">${esc(e.label)}</text>` : ''}`; }).join('')}${g.nodes.map(x => `<g class="${st?.on?.includes(x.id) ? 'on' : ''}"><rect x="${x.x - (x.w || 100) / 2}" y="${x.y - 19}" width="${x.w || 100}" height="38" rx="8"/><text x="${x.x}" y="${x.y + 5}">${esc(x.label)}</text></g>`).join('')}</svg>${st ? `<p aria-live="polite">${esc(st.say)}</p><div class="ctl"><button data-step="${esc(k)}|-1" ${n ? '' : 'disabled'}>Back</button><button data-step="${esc(k)}|1" ${n < g.steps.length - 1 ? '' : 'disabled'}>Next step</button><small>${n + 1} of ${g.steps.length}</small></div>` : ''}</div>`;
+}
+function topics(c) {
+  if (!c.topics.length) return '';
+  return `<section class="band" id="topics"><h2>What to learn</h2>${c.topics.map((t, n) => { const ks = (t.can || []).map(s => c.k + ':' + t.id + ':' + s.id); return `<details class="g" data-topic="${esc(t.id)}" ${n === 0 ? 'open' : ''}><summary><span>${esc(t.name)} <small>${esc(t.when || '')}</small></span><span class="r" data-count="${esc(t.id)}">${ks.filter(k => S.done[k]).length} of ${ks.length}</span></summary><div class="topic">${t.summary ? `<p style="max-width:70ch">${esc(t.summary)}</p>` : ''}<div class="duo">${t.diagram ? diagram(c, t) : ''}${t.ideas?.length ? `<dl>${t.ideas.map(i => `<dt>${esc(i.term)}</dt><dd>${esc(i.means)}</dd>`).join('')}</dl>` : ''}${t.can?.length ? `<div><h3>I can…</h3>${t.can.map((s, j) => `<label class="ck"><input type="checkbox" data-done="${esc(ks[j])}" ${S.done[ks[j]] ? 'checked' : ''}><span>${esc(s.text)}</span></label>`).join('')}</div>` : ''}</div></div></details>`; }).join('')}</section>`;
+}
+const stats = c => { const v = now(c), [a, b] = learnt(c), g = c.items.filter(i => i.counts && i.points), h = g.filter(i => !over(i)).length; return `<div><span class="big">${v === null ? '–' : r1(v) + '%'}</span>${v === null ? 'no marks yet' : 'mark so far' + (c.grade ? ', ' + esc(c.grade) : '')}<div class="bar"><i style="width:${Math.min(v || 0, 100)}%"></i></div></div>${g.length ? `<div><span class="big">${h} of ${g.length}</span>handed in<div class="bar"><i style="width:${h / g.length * 100}%"></i></div></div>` : ''}${b ? `<div><span class="big">${a} of ${b}</span>skills ticked off<div class="bar"><i style="width:${a / b * 100}%"></i></div></div>` : ''}`; };
+function course(c) {
+  const up = coming(c.items).slice(0, 5), links = [[D.base && !c.stub && 'Canvas', D.base + '/courses/' + c.id], ...(c.s.links || []).map(l => [l.name, l.url])].filter(l => l[0] && link(l[1]));
+  return `<div style="--c:${c.color}"><section class="band hero"><h1>${esc(c.code)}</h1><p style="font-size:19px;margin-top:6px">${esc(c.name === c.code ? '' : c.name)}</p><p class="soft" style="margin-top:4px">${esc([...c.teachers, ...c.meets.map(m => (m.kind || 'Class') + ' ' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][m.day - 1] + ' ' + h12(m.from))].join(' · '))}</p><div class="stats" id="stats">${stats(c)}</div></section>
+  <section class="band two"><div><h2>Next up</h2><ul class="rows">${up.map(i => dueRow(i)).join('') || '<li>Nothing due.</li>'}</ul></div><div><h2>Announcements</h2><ul class="rows">${c.news.slice(0, 4).map(n => `<li><details class="grow"><summary>${esc(n.title)}</summary><p class="pre" style="padding-bottom:10px">${esc(n.text)}</p>${link(n.url) ? `<a href="${link(n.url)}">Open in Canvas</a>` : ''}</details></li>`).join('') || `<li>${c.stub ? 'These come from Canvas after the first sync.' : 'None in the last few weeks.'}</li>`}</ul></div></section>
+  ${load(c)}${marks(c)}${topics(c)}
+  <section class="band two"><div>${c.modules.length ? `<h2>Modules</h2>${c.modules.map(m => `<details class="g"><summary>${esc(m.name)}<span class="r">${m.items.length}</span></summary><ul style="padding:0 0 14px 20px">${m.items.map(i => `<li style="padding:5px 0">${link(i.url) ? `<a href="${link(i.url)}">${esc(i.title)}</a>` : `<b>${esc(i.title)}</b>`}</li>`).join('')}</ul></details>`).join('')}` : ''}</div>
+  <div class="gap">${c.s.notes ? `<div><h2>Good to know</h2><p class="pre">${esc(c.s.notes)}</p></div>` : ''}${c.s.ai_rules ? `<div><h2>AI rules</h2><p>${esc(c.s.ai_rules)}</p></div>` : ''}${links.length ? `<div><h2>Links</h2><ul class="rows">${links.map(l => `<li><a href="${link(l[1])}">${esc(l[0])}</a></li>`).join('')}</ul></div>` : ''}${c.syllabus ? `<details class="g"><summary>Outline from Canvas</summary><p class="pre" style="padding-bottom:16px">${esc(c.syllabus)}</p></details>` : ''}</div></section></div>`;
+}
+
+/* ---------- page ---------- */
+const cur = () => by[decodeURIComponent(location.hash.slice(1))];
+function draw() {
+  const c = cur(), f = document.activeElement?.dataset, sel = f && Object.keys(f)[0];
+  $('#main').innerHTML = c ? course(c) : location.hash === '#calendar' ? calendar() : home();
+  if (sel) document.querySelector(`[data-${sel.replace(/[A-Z]/g, x => '-' + x.toLowerCase())}="${CSS.escape(f[sel])}"]`)?.focus({ preventScroll: true });
+}
+function route() {
+  const c = cur();
+  const cal = location.hash === '#calendar'; $('#nav').innerHTML = `<a class="my" href="#home" aria-label="Home">${icon('M4 11l8-7 8 7v9h-5v-6H9v6H4z')}<span>Home</span></a><a class="my" href="#calendar" aria-label="Calendar">${icon('M4 6h16v14H4zM4 11h16M8 3v4M16 3v4')}<span>Calendar</span></a>` + C.map(x => `<a href="#${esc(x.id)}" style="--c:${x.color}">${esc(x.code)}</a>`).join('');
+  $('#nav').children[c ? C.indexOf(c) + 2 : cal ? 1 : 0].setAttribute('aria-current', 'page');
+  document.title = (c ? c.code + ' · ' : '') + 'Course hub'; draw(); scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => { const wk = e.target.closest('[data-month]'); if (wk) { V.month = wk.dataset.month; V.day = ''; }
+  const b = e.target.closest('button'), d = b?.dataset; if (!b) return;
+  if (d.week) { V.week = add(V.week, +d.week); draw(); }
+  else if (d.mstep) { V.month = mstep(V.month, +d.mstep); V.day = ''; draw(); }
+  else if (d.day !== undefined) { V.day = V.day === d.day ? '' : d.day; draw(); }
+  else if (d.pick) { V.pick = d.pick; V.all = false; draw(); } else if ('more' in d) { V.all = !V.all; draw(); }
+  else if (d.clear) { for (const k in S.what) if (k.startsWith(d.clear + ':')) delete S.what[k]; keep(); draw(); }
+  else if (d.step) { const [k, n] = d.step.split('|'), c = cur(), t = c.topics.find(t => c.k + ':' + t.id === k); V.step[k] = (V.step[k] || 0) + +n; const v = b.closest('.viz'); v.outerHTML = diagram(c, t); const again = $(`[data-viz="${CSS.escape(k)}"]`); ($(`[data-step$="|${n}"]:not(:disabled)`, again) || $('[data-step]:not(:disabled)', again))?.focus(); }
+});
+document.addEventListener('change', e => { const k = e.target.dataset.done; if (!k) return; if (e.target.checked) S.done[k] = 1; else delete S.done[k]; keep(); const c = cur(); if (c) { $('#stats').innerHTML = stats(c); for (const t of c.topics) { const n = $(`[data-count="${CSS.escape(t.id)}"]`), l = t.can || []; n.textContent = l.filter(s => S.done[c.k + ':' + t.id + ':' + s.id]).length + ' of ' + l.length; } } });
+document.addEventListener('input', e => { const d = e.target.dataset, v = e.target.value === '' ? null : +e.target.value, c = cur(); if (!c || !(d.what || d.goal)) return;
+  if (d.what) { if (v === null || !(v >= 0)) delete S.what[d.what]; else S.what[d.what] = v; } else if (v !== null) S.goal[c.id] = Math.max(0, Math.min(v, 100));
+  keep(); const at = d.goal && e.target.selectionStart; if (d.what) $('#calc').innerHTML = calc(c); else { const box = document.createElement('div'); box.innerHTML = calc(c); $('#calc').querySelectorAll('p')[0].replaceWith(box.querySelector('p')); } });
+
+/* ---------- live mode: served by hub.py, which syncs in the background ---------- */
+const foot = t => { $('#foot').textContent = t; }, stamp = D.demo_now ? 'Sample data. These courses, people and marks are made up.' : !D.synced ? 'Not linked to Canvas yet, so there are no marks here.' : 'Synced ' + new Date(D.synced).toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + (D.warnings?.length ? '. Not shared by the course: ' + D.warnings.join('; ') : '');
+route(); foot(stamp);
+(async () => {
+  const db = await window.claude?.use?.('db').catch(() => null); if (!db) return;
+  const ref = db.doc('state/main'); let ready = false, busy = false, dirty = false, timer = 0, early = false;
+  const send = async () => { if (busy) return; busy = true; dirty = false; try { await ref.set(JSON.parse(JSON.stringify(S))); foot(stamp); } catch { dirty = true; foot('Your last change is saved on this device only. It will be sent again.'); clearTimeout(timer); timer = setTimeout(send, 15000); } busy = false; if (dirty && !timer) send(); };
+  remote = () => { if (!ready) { early = true; return; } dirty = true; clearTimeout(timer); timer = setTimeout(() => { timer = 0; send(); }, 500); };
+  ref.onSnapshot(s => { if (s.metadata?.fromCache) return; const was = s.exists ? JSON.parse(JSON.stringify(s.data())) : null, first = !ready; ready = true;
+    if (first && early && was) { for (const k in S) S[k] = { ...was[k], ...S[k] }; return remote(); }
+    if (!was) return Object.keys({ ...S.done, ...S.what, ...S.goal }).length ? remote() : 0;
+    if (dirty || busy) return; const next = { done: {}, what: {}, goal: {}, ...was }; if (JSON.stringify(next) === JSON.stringify(S)) return; S = next; if (!/INPUT/.test(document.activeElement?.tagName)) draw();
+  }, () => foot('Saved ticks can’t be reached right now. New ones are kept on this device.'));
+})();
+if (LIVE) {
+  $('#sync').hidden = false;
+  const check = async () => { try { const s = await (await fetch('/status')).json(); if (s.synced !== D.synced && !/INPUT/.test(document.activeElement?.tagName)) location.reload(); else foot(s.error ? s.error + ' Showing the last copy.' : stamp); } catch { foot('The hub is not running, so this copy will not update.'); } };
+  $('#sync').onclick = async e => { e.target.disabled = true; foot('Syncing…'); try { const r = await (await fetch('/sync', { method: 'POST', headers: { 'X-Course-Hub': '1' } })).json(); if (r.error) foot(r.error + ' Showing the last copy.'); else location.reload(); } catch { foot('The hub is not running, so it could not sync.'); } e.target.disabled = false; };
+  setInterval(check, 6e4); addEventListener('focus', check); check();
+}
+}
+</script></body></html>

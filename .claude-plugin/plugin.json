@@ -1,0 +1,9 @@
+{
+  "name": "course-hub",
+  "description": "Sync your Canvas courses and build one web or Mac app with your marks, deadlines, timetable, grade calculator and study topics.",
+  "version": "1.0.0",
+  "author": { "name": "Jayan Juneja", "url": "https://github.com/JayanJuneja" },
+  "homepage": "https://github.com/JayanJuneja/Canvas-Course-Hub",
+  "license": "MIT",
+  "keywords": ["canvas", "lms", "students", "grades", "study"]
+}

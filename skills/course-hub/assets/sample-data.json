@@ -1,0 +1,699 @@
+{
+ "base": "",
+ "source": "api",
+ "demo_now": "2026-10-14T08:30:00",
+ "synced": "2026-10-14T13:00:00+00:00",
+ "warnings": [],
+ "changes": [
+  {
+   "course": "2",
+   "kind": "mark",
+   "text": "New mark: Midterm 1, 33/40",
+   "url": null,
+   "at": "2026-10-14T13:00:00"
+  },
+  {
+   "course": "3",
+   "kind": "news",
+   "text": "Announcement: Lab 3 moved to room B12",
+   "url": null,
+   "at": "2026-10-14T13:00:00"
+  },
+  {
+   "course": "1",
+   "kind": "date",
+   "text": "Due date changed: Assignment 3: Binary search trees",
+   "url": null,
+   "at": "2026-10-12T13:00:00"
+  },
+  {
+   "course": "1",
+   "kind": "mark",
+   "text": "New mark: Assignment 2: Stacks and queues, 41/50",
+   "url": null,
+   "at": "2026-10-12T13:00:00"
+  }
+ ],
+ "courses": [
+  {
+   "id": "1",
+   "code": "CS 210",
+   "name": "Data Structures",
+   "term": "Fall 2026",
+   "teachers": [
+    "Prof. Ada Lindqvist"
+   ],
+   "score": null,
+   "grade": null,
+   "hidden": false,
+   "weighted": true,
+   "syllabus": "Assignments 40%, quizzes 10% (lowest dropped), midterm 20%, final 30%.",
+   "groups": [
+    {
+     "id": "106",
+     "name": "Assignments",
+     "weight": 40,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "101",
+       "name": "Assignment 1: Linked lists",
+       "due": "2026-09-25T23:59:00",
+       "points": 50,
+       "url": null,
+       "score": 46,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "102",
+       "name": "Assignment 2: Stacks and queues",
+       "due": "2026-10-09T23:59:00",
+       "points": 50,
+       "url": null,
+       "score": 41,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "103",
+       "name": "Assignment 3: Binary search trees",
+       "due": "2026-10-19T23:59:00",
+       "points": 50,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "104",
+       "name": "Assignment 4: Hash tables",
+       "due": "2026-11-06T23:59:00",
+       "points": 50,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "105",
+       "name": "Assignment 5: Graph search",
+       "due": "2026-11-27T23:59:00",
+       "points": 50,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "111",
+     "name": "Quizzes",
+     "weight": 10,
+     "drop_lowest": 1,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "107",
+       "name": "Quiz 1",
+       "due": "2026-09-18T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": 9,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "108",
+       "name": "Quiz 2",
+       "due": "2026-10-02T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": 4,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "109",
+       "name": "Quiz 3",
+       "due": "2026-10-16T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "110",
+       "name": "Quiz 4",
+       "due": "2026-11-13T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "113",
+     "name": "Midterm",
+     "weight": 20,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "112",
+       "name": "Midterm",
+       "due": "2026-10-28T10:00:00",
+       "points": 60,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "114",
+     "name": "Final exam",
+     "weight": 30,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": []
+    }
+   ],
+   "modules": [
+    {
+     "name": "Week 5: Trees",
+     "items": [
+      {
+       "title": "Lecture slides: trees",
+       "type": "File",
+       "url": null
+      },
+      {
+       "title": "Tree practice problems",
+       "type": "File",
+       "url": null
+      }
+     ]
+    },
+    {
+     "name": "Week 6: Balanced trees",
+     "items": [
+      {
+       "title": "Lecture slides: AVL trees",
+       "type": "File",
+       "url": null
+      },
+      {
+       "title": "Rotation worksheet",
+       "type": "File",
+       "url": null
+      }
+     ]
+    }
+   ],
+   "news": [
+    {
+     "id": "115",
+     "title": "Assignment 3 is out",
+     "date": "2026-10-12T15:00:00",
+     "url": null,
+     "text": "Start early. The delete case with two children is where most people get stuck, so draw it before you write any code."
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "code": "MATH 125",
+   "name": "Linear Algebra I",
+   "term": "Fall 2026",
+   "teachers": [
+    "Prof. Tomas Okoye"
+   ],
+   "score": null,
+   "grade": null,
+   "hidden": false,
+   "weighted": true,
+   "syllabus": "Problem sets 25% (lowest dropped), midterms 35%, final 40%.",
+   "groups": [
+    {
+     "id": "121",
+     "name": "Problem sets",
+     "weight": 25,
+     "drop_lowest": 1,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "116",
+       "name": "Problem set 1",
+       "due": "2026-09-21T23:59:00",
+       "points": 20,
+       "url": null,
+       "score": 18,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "117",
+       "name": "Problem set 2",
+       "due": "2026-10-05T23:59:00",
+       "points": 20,
+       "url": null,
+       "score": 17.5,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "118",
+       "name": "Problem set 3",
+       "due": "2026-10-15T23:59:00",
+       "points": 20,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "119",
+       "name": "Problem set 4",
+       "due": "2026-11-02T23:59:00",
+       "points": 20,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "120",
+       "name": "Problem set 5",
+       "due": "2026-11-23T23:59:00",
+       "points": 20,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "124",
+     "name": "Midterms",
+     "weight": 35,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "122",
+       "name": "Midterm 1",
+       "due": "2026-10-07T09:00:00",
+       "points": 40,
+       "url": null,
+       "score": 33,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "123",
+       "name": "Midterm 2",
+       "due": "2026-11-16T09:00:00",
+       "points": 40,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "126",
+     "name": "Final exam",
+     "weight": 40,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "125",
+       "name": "Final exam",
+       "due": "2026-12-14T14:00:00",
+       "points": 100,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    }
+   ],
+   "modules": [
+    {
+     "name": "Matrices",
+     "items": [
+      {
+       "title": "Notes: elimination",
+       "type": "File",
+       "url": null
+      },
+      {
+       "title": "Notes: inverses",
+       "type": "File",
+       "url": null
+      }
+     ]
+    }
+   ],
+   "news": [
+    {
+     "id": "127",
+     "title": "Midterm 1 marks posted",
+     "date": "2026-10-13T15:00:00",
+     "url": null,
+     "text": "The average was 71%. Solutions are in the modules."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "code": "PHYS 144",
+   "name": "Mechanics",
+   "term": "Fall 2026",
+   "teachers": [
+    "Prof. Imani Castellanos"
+   ],
+   "score": null,
+   "grade": null,
+   "hidden": false,
+   "weighted": true,
+   "syllabus": "Labs 25%, homework 15%, midterm 25%, final 35%.",
+   "groups": [
+    {
+     "id": "133",
+     "name": "Labs",
+     "weight": 25,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "128",
+       "name": "Lab 1: Measurement",
+       "due": "2026-09-23T23:59:00",
+       "points": 25,
+       "url": null,
+       "score": 23,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "129",
+       "name": "Lab 2: Free fall",
+       "due": "2026-10-07T23:59:00",
+       "points": 25,
+       "url": null,
+       "score": 20.5,
+       "status": "graded",
+       "late": true,
+       "counts": true
+      },
+      {
+       "id": "130",
+       "name": "Lab 3: Friction",
+       "due": "2026-10-21T17:00:00",
+       "points": 25,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "131",
+       "name": "Lab 4: Momentum",
+       "due": "2026-11-04T17:00:00",
+       "points": 25,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "132",
+       "name": "Lab 5: Pendulum",
+       "due": "2026-11-18T17:00:00",
+       "points": 25,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "137",
+     "name": "Online homework",
+     "weight": 15,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "134",
+       "name": "Homework 1",
+       "due": "2026-09-28T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": 10,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "135",
+       "name": "Homework 2",
+       "due": "2026-10-12T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": null,
+       "status": "missing",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "136",
+       "name": "Homework 3",
+       "due": "2026-10-26T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "139",
+     "name": "Midterm",
+     "weight": 25,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "138",
+       "name": "Midterm",
+       "due": "2026-10-30T13:00:00",
+       "points": 50,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "140",
+     "name": "Final exam",
+     "weight": 35,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": []
+    }
+   ],
+   "modules": [
+    {
+     "name": "Forces",
+     "items": [
+      {
+       "title": "Slides: friction",
+       "type": "File",
+       "url": null
+      },
+      {
+       "title": "Worked examples",
+       "type": "File",
+       "url": null
+      }
+     ]
+    }
+   ],
+   "news": [
+    {
+     "id": "141",
+     "title": "Lab 3 moved to room B12",
+     "date": "2026-10-13T15:00:00",
+     "url": null,
+     "text": "Bring your lab book and a calculator."
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "code": "PHIL 110",
+   "name": "Logic and Argument",
+   "term": "Fall 2026",
+   "teachers": [
+    "Prof. Wen Abernathy"
+   ],
+   "score": null,
+   "grade": null,
+   "hidden": false,
+   "weighted": true,
+   "syllabus": "Three papers 45%, participation 15%, final essay 40%.",
+   "groups": [
+    {
+     "id": "145",
+     "name": "Short papers",
+     "weight": 45,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "142",
+       "name": "Paper 1: Reconstruct an argument",
+       "due": "2026-10-02T23:59:00",
+       "points": 30,
+       "url": null,
+       "score": 26.5,
+       "status": "graded",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "143",
+       "name": "Paper 2: Find the hidden premise",
+       "due": "2026-10-23T23:59:00",
+       "points": 30,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      },
+      {
+       "id": "144",
+       "name": "Paper 3: Reply to an objection",
+       "due": "2026-11-20T23:59:00",
+       "points": 30,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "147",
+     "name": "Participation",
+     "weight": 15,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "146",
+       "name": "Participation, first half",
+       "due": "2026-10-13T23:59:00",
+       "points": 10,
+       "url": null,
+       "score": null,
+       "status": "submitted",
+       "late": false,
+       "counts": true
+      }
+     ]
+    },
+    {
+     "id": "149",
+     "name": "Final essay",
+     "weight": 40,
+     "drop_lowest": 0,
+     "drop_highest": 0,
+     "never_drop": [],
+     "items": [
+      {
+       "id": "148",
+       "name": "Final essay",
+       "due": "2026-12-07T23:59:00",
+       "points": 100,
+       "url": null,
+       "score": null,
+       "status": "open",
+       "late": false,
+       "counts": true
+      }
+     ]
+    }
+   ],
+   "modules": [
+    {
+     "name": "Validity",
+     "items": [
+      {
+       "title": "Reading: what makes an argument valid",
+       "type": "File",
+       "url": null
+      }
+     ]
+    }
+   ],
+   "news": []
+  }
+ ]
+}
